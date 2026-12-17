@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.model-evaluation",
+  "title": "Model Evaluation",
+  "domain": "artificial-intelligence",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "artificial-intelligence.fundamentals.supervised-learning",
+    "artificial-intelligence.fundamentals.loss-functions",
+    "statistics.probability.distributions"
+  ],
+  "learning_objectives": [
+    "Design leak-free data-splitting protocols separating training, validation, and test partitions, including holdout and K-fold cross-validation.",
+    "Compute and interpret binary confusion matrices, accuracy, precision, recall, specificity, F1 score, and tie-aware ROC curves and AUC.",
+    "Compute and compare regression evaluation metrics (MAE, MSE, RMSE, and R-squared), including negative R-squared and constant-target degeneracy.",
+    "Quantify probabilistic calibration using the Brier score and Expected Calibration Error (ECE) alongside finite-sample uncertainty and baseline comparisons.",
+    "Identify undefined zero-denominator edge cases, class-imbalance pitfalls, data leakage mechanisms, and reproducibility requirements."
+  ],
+  "assumptions": [
+    "Unbiased out-of-sample estimation requires strict isolation of the test set from all fitting, scaling, feature selection, and hyperparameter tuning steps.",
+    "Binomial standard error for test accuracy models test predictions as independent Bernoulli trials with fixed error rate; normal 95% confidence intervals are only asymptotic approximations.",
+    "Undefined ratios (0/0 or zero variance denominators) are represented explicitly as undefined (None) rather than replaced by arbitrary numeric defaults."
+  ],
+  "equations": [
+    {
+      "latex": "\\text{Precision} = \\frac{TP}{TP + FP}, \\quad \\text{Recall} = \\frac{TP}{TP + FN}, \\quad F_1 = \\frac{2 \\cdot \\text{Precision} \\cdot \\text{Recall}}{\\text{Precision} + \\text{Recall}}",
+      "symbols": [
+        {
+          "symbol": "TP",
+          "meaning": "True positive count",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "FP",
+          "meaning": "False positive count",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "FN",
+          "meaning": "False negative count",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "F_1",
+          "meaning": "Harmonic mean of precision and recall",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\text{AUC} = \\frac{1}{P \\cdot N_{\\text{neg}}} \\sum_{i: y_i = 1} \\sum_{j: y_j = 0} \\Big(\\mathbb{I}(s_i > s_j) + \\frac{1}{2}\\mathbb{I}(s_i = s_j)\\Big)",
+      "symbols": [
+        {
+          "symbol": "\\text{AUC}",
+          "meaning": "Area under the ROC curve (tie-aware concordance probability)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "P, N_{\\text{neg}}",
+          "meaning": "Numbers of actual positive and negative observations",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "s_i, s_j",
+          "meaning": "Continuous ranking scores for positive i and negative j",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "R^2 = 1 - \\frac{\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}{\\sum_{i=1}^{n}(y_i - \\bar{y})^2}, \\quad \\text{ECE} = \\sum_{m=1}^{M} \\frac{|B_m|}{n} \\big|\\operatorname{acc}(B_m) - \\operatorname{conf}(B_m)\\big|",
+      "symbols": [
+        {
+          "symbol": "R^2",
+          "meaning": "Coefficient of determination relative to the sample-mean baseline",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\bar{y}",
+          "meaning": "Sample mean of observed targets",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\text{ECE}",
+          "meaning": "Expected calibration error across M probability bins",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "B_m",
+          "meaning": "Set of observations falling in calibration bin m",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bishop2006prml",
+    "hastie2009esl",
+    "goodfellow2016dl",
+    "murphy2022pml",
+    "mitchell1997ml",
+    "mitchell2019modelcards",
+    "pineau2021reproducibility",
+    "stone1974cv",
+    "kohavi1995cv",
+    "kaufman2012leakage",
+    "fawcett2006roc",
+    "sokolova2009measures",
+    "saito2015prc",
+    "kvalseth1985r2",
+    "chai2014rmse",
+    "brier1950probability",
+    "guo2017calibration"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: independent human scientific review and formal rights clearance remain deferred.",
+      "Small evaluation datasets produce wide confidence intervals and unstable binned calibration estimates such as ECE.",
+      "High ROC-AUC or accuracy on severely imbalanced datasets can obscure low precision and operationally unacceptable false-positive counts."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

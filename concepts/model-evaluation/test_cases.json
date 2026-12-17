@@ -1,0 +1,230 @@
+{
+  "concept_id": "artificial-intelligence.fundamentals.model-evaluation",
+  "version": "0.1.0",
+  "execution_status": "EXECUTED_IN_PRE_EXPORT_SANDBOX_PASS_13_OF_13",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "rationale": "Exact rational counts, trapezoidal ROC areas, and closed-form regression/calibration/SE expressions verified in IEEE-754 double precision."
+  },
+  "cases": [
+    {
+      "id": "ME_N01",
+      "category": "normal",
+      "function": "classification_metrics",
+      "input": {
+        "y_true": [1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+        "y_pred": [1, 1, 1, 0, 0, 1, 0, 0, 0, 0]
+      },
+      "expected": {
+        "accuracy": 0.7,
+        "precision": 0.75,
+        "recall": 0.6,
+        "specificity": 0.8,
+        "f1": 0.6666666666666666
+      },
+      "analytical_reference": "TP=3, FP=1, TN=4, FN=2 (N=10): acc=7/10, prec=3/4, rec=3/5, spec=4/5, F1=2/3.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_N02",
+      "category": "normal",
+      "function": "roc_curve_and_auc",
+      "input": {
+        "y_true": [1, 1, 0, 0],
+        "scores": [0.9, 0.5, 0.5, 0.1]
+      },
+      "expected": {
+        "fpr": [0.0, 0.0, 0.5, 1.0],
+        "tpr": [0.0, 0.5, 1.0, 1.0],
+        "thresholds": [null, 0.9, 0.5, 0.1],
+        "auc": 0.875
+      },
+      "analytical_reference": "Four positive-negative pairs yield 3 strict wins + 1 half-credit tie = 3.5/4 = 0.875.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_N03",
+      "category": "normal",
+      "function": "regression_metrics",
+      "input": {
+        "y_true": [2.0, 4.0, 6.0, 8.0],
+        "y_pred": [3.0, 3.0, 6.0, 10.0]
+      },
+      "expected": {
+        "mae": 1.0,
+        "mse": 1.5,
+        "rmse": 1.224744871391589,
+        "r2": 0.7
+      },
+      "analytical_reference": "Abs errors [1,1,0,2] => MAE=1; SSE=6 => MSE=1.5, RMSE=sqrt(1.5); SST=20 => R^2 = 1 - 6/20 = 0.7.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_N04",
+      "category": "normal",
+      "function": "brier_score_and_ece",
+      "input": {
+        "y_true": [1, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+        "probs": [0.8, 0.8, 0.8, 0.8, 0.8, 0.2, 0.2, 0.2, 0.2, 0.2],
+        "n_bins": 5
+      },
+      "expected": {
+        "brier_score": 0.16,
+        "ece": 0.0
+      },
+      "analytical_reference": "Bin empirical accuracies exactly match mean confidences (0.8 and 0.2) => ECE=0.0; Brier=(8*0.04+2*0.64)/10=0.16.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_N05",
+      "category": "normal",
+      "function": "kfold_indices",
+      "input": {
+        "n_samples": 6,
+        "k": 3,
+        "shuffle": false,
+        "seed": 0
+      },
+      "expected": [
+        [[2, 3, 4, 5], [0, 1]],
+        [[0, 1, 4, 5], [2, 3]],
+        [[0, 1, 2, 3], [4, 5]]
+      ],
+      "analytical_reference": "Unshuffled 3-fold split of 6 samples yields disjoint validation blocks [0,1], [2,3], [4,5] with complementary training indices.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "ME_N06",
+      "category": "normal",
+      "function": "accuracy_standard_error",
+      "input": {
+        "n_correct": 8,
+        "n_total": 10
+      },
+      "expected": {
+        "accuracy": 0.8,
+        "standard_error": 0.1264911064067352,
+        "ci95_low": 0.5520774314427991,
+        "ci95_high": 1.0
+      },
+      "analytical_reference": "p_hat=0.8, SE=sqrt(0.16/10)=sqrt(0.016), normal 95% CI truncated to [0.552077431443, 1.0].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_B01",
+      "category": "boundary",
+      "function": "roc_curve_and_auc",
+      "input": {
+        "y_true": [1, 0, 1, 0],
+        "scores": [0.5, 0.5, 0.5, 0.5]
+      },
+      "expected": {
+        "fpr": [0.0, 1.0],
+        "tpr": [0.0, 1.0],
+        "thresholds": [null, 0.5],
+        "auc": 0.5
+      },
+      "analytical_reference": "All tied constant scores yield single diagonal segment with exact chance-level AUC = 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_B02",
+      "category": "boundary",
+      "function": "regression_metrics",
+      "input": {
+        "y_true": [1.0, 2.0, 3.0],
+        "y_pred": [5.0, 5.0, 5.0]
+      },
+      "expected": {
+        "mae": 3.0,
+        "mse": 9.666666666666666,
+        "rmse": 3.1091263510296048,
+        "r2": -13.5
+      },
+      "analytical_reference": "SSE=29, SST=2 => R^2 = 1 - 29/2 = -13.5 (worse than constant mean baseline).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_D01",
+      "category": "degenerate",
+      "function": "classification_metrics",
+      "input": {
+        "y_true": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        "y_pred": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "expected": {
+        "accuracy": 0.9,
+        "precision": null,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": null
+      },
+      "analytical_reference": "90% negative imbalance trap: all-zero baseline has acc=0.9, spec=1.0, rec=0.0, while TP+FP=0 => precision=null and F1=null.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_D02",
+      "category": "degenerate",
+      "function": "regression_metrics",
+      "input": {
+        "y_true": [5.0, 5.0, 5.0],
+        "y_pred": [5.0, 6.0, 4.0]
+      },
+      "expected": {
+        "mae": 0.6666666666666666,
+        "mse": 0.6666666666666666,
+        "rmse": 0.816496580927726,
+        "r2": null
+      },
+      "analytical_reference": "Constant target has SST=0 => R^2=null while MAE=2/3, MSE=2/3, RMSE=sqrt(2/3).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "ME_I01",
+      "category": "invalid",
+      "function": "roc_curve_and_auc",
+      "input": {
+        "y_true": [1, 1, 1],
+        "scores": [0.9, 0.5, 0.1]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "ROC/AUC requires both positive and negative classes; single-class target has N_neg=0."
+    },
+    {
+      "id": "ME_I02",
+      "category": "invalid",
+      "function": "brier_score_and_ece",
+      "input": {
+        "y_true": [0, 1],
+        "probs": [0.2, 1.2],
+        "n_bins": 5
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Probabilities outside [0, 1] are invalid."
+    },
+    {
+      "id": "ME_I03",
+      "category": "invalid",
+      "function": "kfold_indices",
+      "input": {
+        "n_samples": 4,
+        "k": 5,
+        "shuffle": false,
+        "seed": 0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Number of folds k cannot exceed sample count n_samples."
+    }
+  ]
+}

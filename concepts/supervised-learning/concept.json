@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.supervised-learning",
+  "title": "Supervised Learning",
+  "domain": "artificial-intelligence",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "artificial-intelligence.fundamentals.machine-learning",
+    "statistics.modeling.correlation-regression"
+  ],
+  "learning_objectives": [
+    "Formalize labeled datasets, feature representations, and the distinction between regression and classification tasks.",
+    "Derive and apply closed-form ordinary least squares (OLS) for simple and multivariate linear regression, including rank and invertibility conditions.",
+    "Formulate binary logistic regression using the logistic sigmoid function, log-odds linearity, and threshold-dependent decision boundaries.",
+    "Implement Euclidean k-nearest-neighbor classification with explicit deterministic distance and vote tie-breaking rules.",
+    "Distinguish statistical parameter estimation and explanatory modeling from out-of-sample predictive performance."
+  ],
+  "assumptions": [
+    "Ordinary least squares assumes a linear-in-parameters mean model and full column rank of the design matrix X so X^T X is invertible.",
+    "Gauss-Markov optimality of OLS additionally requires zero-mean, homoscedastic, uncorrelated errors with finite variance.",
+    "Binary logistic regression assumes conditional Bernoulli outcomes whose log-odds are linear in the input features and conditionally independent across observations.",
+    "Euclidean k-nearest neighbors assumes local label smoothness in the feature metric and comparable feature scaling."
+  ],
+  "equations": [
+    {
+      "latex": "\\hat{\\boldsymbol{\\beta}} = (\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{X}^{\\top}\\mathbf{y}",
+      "symbols": [
+        {
+          "symbol": "\\hat{\\boldsymbol{\\beta}}",
+          "meaning": "Ordinary least squares parameter vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbf{X}",
+          "meaning": "Design matrix of feature observations (with optional intercept column)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbf{y}",
+          "meaning": "Vector of continuous target observations",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}, \\quad P(y = 1 \\mid \\mathbf{x}) = \\sigma(w_0 + \\mathbf{w}^{\\top}\\mathbf{x})",
+      "symbols": [
+        {
+          "symbol": "\\sigma(z)",
+          "meaning": "Logistic sigmoid probability mapping",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "z",
+          "meaning": "Linear log-odds score (logit)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "w_0",
+          "meaning": "Bias (intercept) parameter",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbf{w}",
+          "meaning": "Feature weight vector",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\hat{y}(\\mathbf{x}) = \\arg\\max_{c \\in \\mathcal{C}} \\sum_{i \\in \\mathcal{N}_k(\\mathbf{x})} \\mathbb{I}(y_i = c)",
+      "symbols": [
+        {
+          "symbol": "\\hat{y}(\\mathbf{x})",
+          "meaning": "Predicted class label for query x",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathcal{N}_k(\\mathbf{x})",
+          "meaning": "Index set of the k nearest training observations in Euclidean distance",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbb{I}(\\cdot)",
+          "meaning": "Indicator function equal to 1 if condition holds and 0 otherwise",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bishop2006prml",
+    "hastie2009esl",
+    "murphy2022pml",
+    "shalevshwartz2014uml",
+    "ma2026cs229",
+    "cox1958binary",
+    "cover1967nn",
+    "shmueli2010explain",
+    "geman1992biasvariance"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: independent human scientific review and formal rights clearance remain deferred.",
+      "Unregularized logistic regression maximum likelihood estimates diverge to infinity when training classes are strictly linearly separable.",
+      "k-NN suffers from the curse of dimensionality and computational growth with training set size."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "concept_id": "artificial-intelligence.fundamentals.loss-functions",
+  "version": "0.1.0",
+  "execution_status": "EXECUTED_IN_PRE_EXPORT_SANDBOX_PASS_12_OF_12",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "rationale": "Exact closed-form loss, subgradient, regularization, and linear recurrence formulas evaluated in IEEE-754 double precision."
+  },
+  "cases": [
+    {
+      "id": "LF_N01",
+      "category": "normal",
+      "function": "mse_loss",
+      "input": {
+        "y_true": [0.0, 0.0, 0.0, 0.0],
+        "y_pred": [0.0, 0.0, 0.0, 10.0]
+      },
+      "expected": 25.0,
+      "analytical_reference": "Single outlier residual 10 gives MSE = 100/4 = 25.0 (quadratic sensitivity).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_N02",
+      "category": "normal",
+      "function": "mae_loss",
+      "input": {
+        "y_true": [0.0, 0.0, 0.0, 0.0],
+        "y_pred": [0.0, 0.0, 0.0, 10.0]
+      },
+      "expected": 2.5,
+      "analytical_reference": "Same outlier residual 10 gives MAE = 10/4 = 2.5 (linear sensitivity).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_N03",
+      "category": "normal",
+      "function": "binary_cross_entropy",
+      "input": {
+        "y_true": [1, 0],
+        "p_pred": [0.8, 0.2]
+      },
+      "expected": 0.2231435513142097,
+      "analytical_reference": "Both samples assign probability 0.8 to true class: BCE = -ln(0.8).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_N04",
+      "category": "normal",
+      "function": "categorical_cross_entropy_with_logits",
+      "input": {
+        "y_true_indices": [0, 1, 2],
+        "logits_batch": [[1.0, 1.0, 1.0], [5.0, 5.0, 5.0], [-2.0, -2.0, -2.0]]
+      },
+      "expected": 1.0986122886681098,
+      "analytical_reference": "Equal logits across C=3 classes give softmax probability 1/3 regardless of shift, so CCE = ln(3).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_N05",
+      "category": "normal",
+      "function": "regularized_mse_1d",
+      "input": {
+        "x": [1.0, 2.0],
+        "y": [2.0, 4.0],
+        "weight": 2.0,
+        "bias": 1.0,
+        "l1_lambda": 0.5,
+        "l2_lambda": 0.25
+      },
+      "expected": 3.0,
+      "analytical_reference": "Residuals=[1,1] => MSE=1.0; L1=0.5*|2|=1.0; L2=0.25*4=1.0; bias unpenalized => total=3.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_N06",
+      "category": "normal",
+      "function": "gradient_descent_quadratic_1d",
+      "input": {
+        "curvature": 2.0,
+        "x_star": 3.0,
+        "x0": 7.0,
+        "learning_rate": 0.25,
+        "steps": 3
+      },
+      "expected": {
+        "final_x": 3.5,
+        "final_loss": 0.25,
+        "contraction_factor": 0.5,
+        "trajectory": [7.0, 5.0, 4.0, 3.5]
+      },
+      "analytical_reference": "Contraction 1 - 0.25*2 = 0.5 gives x_t = 3 + 0.5^t*4 -> [7, 5, 4, 3.5] and final loss = 0.25.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_B01",
+      "category": "boundary",
+      "function": "mae_subgradient",
+      "input": {
+        "y_true": [1.0, 2.0, 3.0],
+        "y_pred": [0.0, 2.0, 5.0],
+        "zero_subgrad": 0.0
+      },
+      "expected": [-0.3333333333333333, 0.0, 0.3333333333333333],
+      "analytical_reference": "Residuals [-1, 0, +2] produce [-1/3, 0, +1/3] using valid subgradient 0 at kink.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_B02",
+      "category": "boundary",
+      "function": "binary_cross_entropy_with_logits",
+      "input": {
+        "y_true": [1, 0],
+        "logits": [1000.0, -1000.0]
+      },
+      "expected": 0.0,
+      "analytical_reference": "Overflow-safe logit identity evaluates smoothly to 0.0 at extreme confident correct logits.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_D01",
+      "category": "degenerate",
+      "function": "gradient_descent_quadratic_1d",
+      "input": {
+        "curvature": 2.0,
+        "x_star": 3.0,
+        "x0": 5.0,
+        "learning_rate": 1.0,
+        "steps": 2
+      },
+      "expected": {
+        "final_x": 5.0,
+        "final_loss": 4.0,
+        "contraction_factor": -1.0,
+        "trajectory": [5.0, 1.0, 5.0]
+      },
+      "analytical_reference": "Critical boundary lr = 2/a = 1.0 gives contraction factor -1 and persistent oscillation [5, 1, 5].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_M01",
+      "category": "invariant",
+      "function": "categorical_cross_entropy_with_logits",
+      "input": {
+        "y_true_indices": [0],
+        "logits_batch": [[1002.0, 1000.0]]
+      },
+      "expected": 0.1269280110429725,
+      "analytical_reference": "Logit shift invariance: shifting [2,0] by +1000 yields exact loss ln(1 + e^-2) without overflow.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "LF_I01",
+      "category": "invalid",
+      "function": "binary_cross_entropy",
+      "input": {
+        "y_true": [1],
+        "p_pred": [0.0]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "ln(0) is mathematically undefined; strict BCE rejects p_pred=0."
+    },
+    {
+      "id": "LF_I02",
+      "category": "invalid",
+      "function": "gradient_descent_quadratic_1d",
+      "input": {
+        "curvature": 2.0,
+        "x_star": 0.0,
+        "x0": 1.0,
+        "learning_rate": -0.1,
+        "steps": 5
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Learning rate must be strictly positive."
+    }
+  ]
+}

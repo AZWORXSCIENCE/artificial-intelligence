@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.neural-networks",
+  "title": "Neural Networks",
+  "domain": "artificial-intelligence",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "artificial-intelligence.fundamentals.loss-functions",
+    "math.geometry.vectors-2d",
+    "math.calculus.derivative-intro"
+  ],
+  "learning_objectives": [
+    "Formulate a mathematical artificial neuron, single-layer threshold perceptron, and multilayer perceptron (MLP) architecture.",
+    "Analyze identity, logistic sigmoid, hyperbolic tangent, and ReLU activation functions along with their derivatives and saturation properties.",
+    "Derive forward propagation and reverse-mode backpropagation through computational graphs using the multivariable chain rule.",
+    "Execute and independently verify a complete parameter-update step on a small synthetic 2-2-1 MLP, including finite-difference gradient checking.",
+    "Explain vanishing and exploding gradients, universal approximation scope versus learnability, regularization, and critical differences between artificial and biological neurons."
+  ],
+  "assumptions": [
+    "Feedforward networks are modeled as directed acyclic compositions of affine transformations and elementwise activation functions.",
+    "At the non-differentiable ReLU kink z = 0, the subgradient convention phi'(0) = 0 is fixed explicitly for deterministic backpropagation.",
+    "Educational examples use small deterministic 2-2-1 synthetic networks requiring no GPUs, pretrained weights, or external frameworks."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathbf{z}^{(1)} = \\mathbf{W}^{(1)}\\mathbf{x} + \\mathbf{b}^{(1)}, \\quad \\mathbf{a}^{(1)} = \\phi(\\mathbf{z}^{(1)}), \\quad \\hat{y} = \\psi(\\mathbf{w}^{(2)\\top}\\mathbf{a}^{(1)} + b^{(2)})",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{W}^{(1)}, \\mathbf{b}^{(1)}",
+          "meaning": "Hidden-layer weight matrix and bias vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\phi, \\psi",
+          "meaning": "Hidden-layer and output-layer activation functions",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbf{z}^{(1)}, \\mathbf{a}^{(1)}",
+          "meaning": "Hidden pre-activation and post-activation vectors",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\hat{y}",
+          "meaning": "Scalar network prediction",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\delta^{(2)} = \\frac{\\partial \\ell}{\\partial z^{(2)}} = (\\hat{y} - y)\\psi'(z^{(2)}), \\quad \\boldsymbol{\\delta}^{(1)} = (\\delta^{(2)}\\mathbf{w}^{(2)}) \\odot \\phi'(\\mathbf{z}^{(1)})",
+      "symbols": [
+        {
+          "symbol": "\\delta^{(2)}",
+          "meaning": "Output-layer local error signal",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\boldsymbol{\\delta}^{(1)}",
+          "meaning": "Hidden-layer local error signal vector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\odot",
+          "meaning": "Elementwise (Hadamard) product",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bishop2006prml",
+    "hastie2009esl",
+    "goodfellow2016dl",
+    "murphy2022pml",
+    "mitchell1997ml",
+    "ma2026cs229",
+    "mcculloch1943logical",
+    "rosenblatt1958perceptron",
+    "minsky1969perceptrons",
+    "rumelhart1986backprop",
+    "cybenko1989approximation",
+    "hornik1989universal",
+    "glorot2011relu",
+    "bengio1994longterm",
+    "lillicrap2020brain"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: independent human scientific review and formal rights clearance remain deferred.",
+      "Universal approximation theorems are existential results that do not guarantee tractable optimization, polynomial width, or generalization from finite data.",
+      "Artificial neurons omit spiking dynamics, dendritic computation, neurochemistry, and biologically local synaptic plasticity rules."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
