@@ -1,0 +1,242 @@
+{
+  "concept_id": "artificial-intelligence.fundamentals.neural-networks",
+  "version": "0.1.0",
+  "execution_status": "EXECUTED_IN_PRE_EXPORT_SANDBOX_PASS_12_OF_12",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "rationale": "Exact rational forward/backward values verify to 1e-12; central finite-difference gradient check uses abs_tol=1e-8 for O(h^2) truncation plus float cancellation at h=1e-6."
+  },
+  "cases": [
+    {
+      "id": "NN_N01",
+      "category": "normal",
+      "function": "activation_derivative",
+      "input": {
+        "z": 0.0,
+        "name": "sigmoid"
+      },
+      "expected": 0.25,
+      "analytical_reference": "sigma'(0) = 0.5 * (1 - 0.5) = 0.25 (maximum derivative of logistic sigmoid).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_N02",
+      "category": "normal",
+      "function": "activation_derivative",
+      "input": {
+        "z": 0.0,
+        "name": "tanh"
+      },
+      "expected": 1.0,
+      "analytical_reference": "tanh'(0) = 1 - tanh(0)^2 = 1.0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_N03",
+      "category": "normal",
+      "function": "perceptron_predict",
+      "input": {
+        "x": [1.0, 1.0],
+        "weights": [1.0, 1.0],
+        "bias": -1.5
+      },
+      "expected": 1,
+      "analytical_reference": "Logical AND perceptron: z = 1 + 1 - 1.5 = +0.5 >= 0 => output 1.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NN_N04",
+      "category": "normal",
+      "function": "mlp_2_2_1_forward",
+      "input": {
+        "x": [1.0, 1.0],
+        "W1": [[1.0, 1.0], [1.0, 1.0]],
+        "b1": [0.0, -1.0],
+        "w2": [1.0, -2.0],
+        "b2": 0.0,
+        "hidden_activation": "relu",
+        "output_activation": "identity"
+      },
+      "expected": {
+        "z1": [2.0, 1.0],
+        "a1": [2.0, 1.0],
+        "z2": 0.0,
+        "y_hat": 0.0
+      },
+      "analytical_reference": "2-hidden-unit ReLU XOR network (Goodfellow et al. 2016 Sec. 6.1): input (1,1) -> a1=[2,1] -> y_hat = 2 - 2 = 0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_N05",
+      "category": "normal",
+      "function": "mlp_2_2_1_forward",
+      "input": {
+        "x": [1.0, 0.0],
+        "W1": [[1.0, 1.0], [1.0, 1.0]],
+        "b1": [0.0, -1.0],
+        "w2": [1.0, -2.0],
+        "b2": 0.0,
+        "hidden_activation": "relu",
+        "output_activation": "identity"
+      },
+      "expected": {
+        "z1": [1.0, 0.0],
+        "a1": [1.0, 0.0],
+        "z2": 1.0,
+        "y_hat": 1.0
+      },
+      "analytical_reference": "Same XOR ReLU MLP on (1,0): a1=[1,0] -> y_hat = 1.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_N06",
+      "category": "normal",
+      "function": "mlp_2_2_1_backward_and_step",
+      "input": {
+        "x": [1.0, 2.0],
+        "y_true": 5.0,
+        "W1": [[1.0, 0.0], [-1.0, 1.0]],
+        "b1": [0.0, 0.0],
+        "w2": [2.0, 1.0],
+        "b2": 0.0,
+        "learning_rate": 0.025,
+        "hidden_activation": "relu",
+        "output_activation": "identity",
+        "l2_lambda": 0.0
+      },
+      "expected": {
+        "y_hat": 3.0,
+        "loss": 2.0,
+        "dW1": [[-4.0, -8.0], [-2.0, -4.0]],
+        "db1": [-4.0, -2.0],
+        "dw2": [-2.0, -2.0],
+        "db2": -2.0,
+        "W1_new": [[1.1, 0.2], [-0.95, 1.1]],
+        "b1_new": [0.1, 0.05],
+        "w2_new": [2.05, 1.05],
+        "b2_new": 0.05,
+        "y_hat_new": 4.695,
+        "loss_new": 0.0465125
+      },
+      "analytical_reference": "Exact rational chain-rule derivation: delta2=-2, delta1=[-4,-2], lr=1/40 gives y_hat_new=939/200=4.695 and loss_new=3721/80000=0.0465125.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_B01",
+      "category": "boundary",
+      "function": "activation_derivative",
+      "input": {
+        "z": 0.0,
+        "name": "relu"
+      },
+      "expected": 0.0,
+      "analytical_reference": "Fixed subgradient convention ReLU'(0) = 0.0 (valid element of [0, 1]).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_M01",
+      "category": "invariant",
+      "function": "finite_difference_grad_check_2_2_1",
+      "input": {
+        "x": [0.7, -0.4],
+        "y_true": 0.9,
+        "W1": [[0.5, -0.3], [0.2, 0.8]],
+        "b1": [0.1, -0.2],
+        "w2": [0.6, -0.5],
+        "b2": 0.05,
+        "hidden_activation": "sigmoid",
+        "output_activation": "sigmoid",
+        "l2_lambda": 0.1,
+        "eps": 1e-6
+      },
+      "expected": 0.0,
+      "analytical_reference": "Analytic backpropagation must agree with central finite-difference numerical derivatives on smooth L2-regularized sigmoid MLP within 1e-8 (sandbox observed 2.460e-11).",
+      "abs_tol": 1e-8,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "NN_M02",
+      "category": "invariant",
+      "function": "chain_gradient_magnitude",
+      "input": {
+        "depth": 6,
+        "weight_scale": 1.0,
+        "activation_name": "sigmoid",
+        "z_eval": 0.0
+      },
+      "expected": 0.0009765625,
+      "analytical_reference": "Vanishing gradient scaling: (sigma'(0)*1)^5 = (1/4)^5 = 1/1024 = 0.0009765625.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_D01",
+      "category": "degenerate",
+      "function": "mlp_2_2_1_backward_and_step",
+      "input": {
+        "x": [1.0, 1.0],
+        "y_true": 2.0,
+        "W1": [[-2.0, -2.0], [-1.0, -3.0]],
+        "b1": [-1.0, -1.0],
+        "w2": [1.0, 1.0],
+        "b2": 0.0,
+        "learning_rate": 0.1,
+        "hidden_activation": "relu",
+        "output_activation": "identity",
+        "l2_lambda": 0.0
+      },
+      "expected": {
+        "y_hat": 0.0,
+        "loss": 2.0,
+        "dW1": [[0.0, 0.0], [0.0, 0.0]],
+        "db1": [0.0, 0.0],
+        "dw2": [0.0, 0.0],
+        "db2": -2.0,
+        "W1_new": [[-2.0, -2.0], [-1.0, -3.0]],
+        "b1_new": [-1.0, -1.0],
+        "w2_new": [1.0, 1.0],
+        "b2_new": 0.2,
+        "y_hat_new": 0.2,
+        "loss_new": 1.62
+      },
+      "analytical_reference": "Dying ReLU: z1=[-5,-5] < 0 gives a1=[0,0] and zero gradients for W1, b1, w2; only output bias b2 updates by +0.2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "NN_I01",
+      "category": "invalid",
+      "function": "activation",
+      "input": {
+        "z": 1.0,
+        "name": "gelu"
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Unsupported activation identifier must raise ValueError."
+    },
+    {
+      "id": "NN_I02",
+      "category": "invalid",
+      "function": "mlp_2_2_1_backward_and_step",
+      "input": {
+        "x": [1.0, 2.0],
+        "y_true": 1.0,
+        "W1": [[1.0, 0.0], [0.0, 1.0]],
+        "b1": [0.0, 0.0],
+        "w2": [1.0, 1.0],
+        "b2": 0.0,
+        "learning_rate": 0.0
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Learning rate must be strictly positive."
+    }
+  ]
+}

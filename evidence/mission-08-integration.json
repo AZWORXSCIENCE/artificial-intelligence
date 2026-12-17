@@ -1,0 +1,122 @@
+{
+  "mission": "08",
+  "repository": "artificial-intelligence",
+  "provenance": {
+    "input": "Founder-supplied Gemini research handoff; ChatGPT engineering integration only",
+    "archive": "AZWORXSCIENCE-ArtificialIntelligence-Mission08.zip",
+    "archive_sha256": "034aefc74d470b024b1253c7476563293bebba93f3809c8a2834cee4a452536c",
+    "source_rights_review": "pending",
+    "scientific_human_review": "pending"
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "core_revision": "538f9dc36969837593076d0c4921b22f181a10e8",
+  "schema_version": "1.2.0",
+  "inventory": {
+    "machine-learning": {
+      "id": "artificial-intelligence.fundamentals.machine-learning",
+      "prerequisites": [
+        "statistics.modeling.correlation-regression",
+        "computer-science.algorithms.algorithm-design"
+      ]
+    },
+    "supervised-learning": {
+      "id": "artificial-intelligence.fundamentals.supervised-learning",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.machine-learning",
+        "statistics.modeling.correlation-regression"
+      ]
+    },
+    "unsupervised-learning": {
+      "id": "artificial-intelligence.fundamentals.unsupervised-learning",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.machine-learning",
+        "math.geometry.vectors-2d",
+        "statistics.descriptive.summary"
+      ]
+    },
+    "loss-functions": {
+      "id": "artificial-intelligence.fundamentals.loss-functions",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "math.calculus.derivative-intro"
+      ]
+    },
+    "neural-networks": {
+      "id": "artificial-intelligence.fundamentals.neural-networks",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.loss-functions",
+        "math.geometry.vectors-2d",
+        "math.calculus.derivative-intro"
+      ]
+    },
+    "model-evaluation": {
+      "id": "artificial-intelligence.fundamentals.model-evaluation",
+      "prerequisites": [
+        "artificial-intelligence.fundamentals.supervised-learning",
+        "artificial-intelligence.fundamentals.loss-functions",
+        "statistics.probability.distributions"
+      ]
+    }
+  },
+  "handoff_sha256": {
+    "CONCEPT_DEPENDENCIES.json": "1db075a14ec9dfa6d6bda19c7b395a9826ee33825cb582d9993feb107f1bbd7a",
+    "MANIFEST.json": "0db626b4f765ba1ef9015ffb6ecf5a0a020c2ee086bad9428557b6ee069e8e5e",
+    "REFERENCES.bib": "f8fbb4c96db072166d7a6dc1de94b052a6d9c1676d2b65b32b039a0f1d1f548e",
+    "RESEARCH_SUMMARY.md": "bf5f4724ef985c1f30511a21b3f7e94f91eb1799e1698deacb55baff6a95d5a6",
+    "SOURCE_REGISTRY.json": "ee589e028db986bb27ae04db89984c788993463694be82efa41d7e038b934be4",
+    "concepts/loss-functions/concept.json": "5e521f8f6b3b3db50a206303caec04494b2e7b132f108320036a5f44cf5e3790",
+    "concepts/loss-functions/derivation.md": "146259ae8ec051eb29ed0a143dd1668263825e846027fac90dd283ece75f6fb2",
+    "concepts/loss-functions/evidence.md": "529c01a3b40a5af2fedc6fa7812dcab7545b752562d3cef4366eabddb08bf9a3",
+    "concepts/loss-functions/examples.py": "e3691b2447df528ea2ce6add27b32772a891d1bbc6a9b991e17b20458f64cbac",
+    "concepts/loss-functions/learn.id.md": "a90f70d195cfd3b87d4a80b59b85e6e37d5c8fb9c6dac0d5effebc06fbb19b96",
+    "concepts/loss-functions/references.bib": "d0a18978c4ee90f4605f057769f37ea7bfae469e072efbcbdd3da2701d5e8779",
+    "concepts/loss-functions/test_cases.json": "ce524d254552982e8d923acca3d7fbec707eb71a8795b4e2095bb63168f38883",
+    "concepts/loss-functions/theory.md": "5297fcedd4c82eae602a05bb407671ed297a89d972f181c6abefdb3b4d5e0005",
+    "concepts/machine-learning/concept.json": "a705615da3e103f3bc42b8d49ed31059d8f85ae8dd0ea7051132103f3c74b40c",
+    "concepts/machine-learning/derivation.md": "c950634245d749b45fc83b8503a998693104ab475d3c7d6b0294dc473b57b1e5",
+    "concepts/machine-learning/evidence.md": "a0be7cc25b4d7114bec5eac42b1bbe4671125850e8dc04e3a61b7afba5c940d0",
+    "concepts/machine-learning/examples.py": "8fe09280def66d9342a45883af1c0ac9a29206b526b70e00fa3165133a5431a0",
+    "concepts/machine-learning/learn.id.md": "bf6862daa91180ae8fb679610a2d26440a8c4585b869175817d5da821b9fc467",
+    "concepts/machine-learning/references.bib": "44e41f5468b9930e2c6711586e74a205b74a983732698b8f69f3478e48c7c539",
+    "concepts/machine-learning/test_cases.json": "8bd6093f8e7f1283d54e5d7766fe2def8a67bb6a7db1fdf5e0aecd0e7cd59a30",
+    "concepts/machine-learning/theory.md": "1f5af550f1b4ad7634742676c11d2ee32fde4b8ffa5dddcc74f49933277d1166",
+    "concepts/model-evaluation/concept.json": "58dc0f3f73ab9b714375d71ddb464f95de2b43cb917724b6cfd4f786c7457eee",
+    "concepts/model-evaluation/derivation.md": "894a28a64792643aa58460bd7ae363397da953d6907cfe4a60f9a93f3c611e47",
+    "concepts/model-evaluation/evidence.md": "d0c603139fa3ea3349951cda3f4914ad5d1dd9a9b3315d6bbfabfdab048a58f3",
+    "concepts/model-evaluation/examples.py": "f23620b918e096636e893e31f193dbcccd1b33b85fafe173a80c978a289890be",
+    "concepts/model-evaluation/learn.id.md": "272c1eae82ec34fd9c328e9e2b14360518790c45ba5231aab1c623a4c383620a",
+    "concepts/model-evaluation/references.bib": "582db1065a505480bf28e4ad96f2f6bc6994dcbd41ef8200e93f2771a62e5b59",
+    "concepts/model-evaluation/test_cases.json": "0ed2ee514eaf21a8e050b87430672aeb6528e4615a37fb1eccba16a821c565b5",
+    "concepts/model-evaluation/theory.md": "f343dcaaf535a9aa9c97674ff983c295c3495152d0486820a984714e7d50fb79",
+    "concepts/neural-networks/concept.json": "5cef0ca6ff1d2e2cad091a88fe4fa5e56b2f7e1ffb43e92e063b9b71b6171964",
+    "concepts/neural-networks/derivation.md": "3b030b4ee1850b4ba0851e2c10a4013e178090760407302e9ea536debf5916dc",
+    "concepts/neural-networks/evidence.md": "3b2d72ac2d33824746761a2743aad77abbfd2723bdd4dff87a7828e75f571af2",
+    "concepts/neural-networks/examples.py": "8e7dc8c53c5ba10f5749b21d07befed2b261d6d8a5ec442a53c55c7d3046abf4",
+    "concepts/neural-networks/learn.id.md": "546c615c966103b6486ce08159168317c9af96848d319d91f2dd6194c087774e",
+    "concepts/neural-networks/references.bib": "805ef4355a2cf17d22d019f3239983193c20d8d4663301427f5c68d68a0fb567",
+    "concepts/neural-networks/test_cases.json": "ce99c441b6277a61cef4ddd28d168157a533ad336aec1d164583955b1030ee34",
+    "concepts/neural-networks/theory.md": "79ed78a5ebc70575bcd28a95d2d7af90783c710362079c5409e3f1302a2d8d10",
+    "concepts/supervised-learning/concept.json": "b89e4bcfff41d96dde0d0e1af68af48073b4d23a339fcaa08573fbbf9b8d819b",
+    "concepts/supervised-learning/derivation.md": "fcf8d3c8a888bfd238a442200bba1818a77497295ecf8e23d959c78ce91fd845",
+    "concepts/supervised-learning/evidence.md": "dd417246e8387678cf6ea94c88790806488fc42e3189e6311a76d2fcbbd0808c",
+    "concepts/supervised-learning/examples.py": "2aa6da6c6e9e95a7fe79fefc7a964d1a808e6aab1a64ca9f729b7172d8899d2a",
+    "concepts/supervised-learning/learn.id.md": "5d0e1163014d7f32693fb7ba5e544b7c1ff48a1f49dd2883fde32eb3351c9210",
+    "concepts/supervised-learning/references.bib": "c1dd56a6bfba3e0bfabbeb1d3c8809f115cc2d6c474d909ff6c0ccd1cffecf90",
+    "concepts/supervised-learning/test_cases.json": "3238e072d40c879b7700382a17ebed32842207d8e530a48a218d8d4787334e00",
+    "concepts/supervised-learning/theory.md": "df3eedeb3001cc357bb275b4c54343acdf18bf86a743025fb0d096e17a947424",
+    "concepts/unsupervised-learning/concept.json": "e646b33f2b821bc1b15647804ca7659931c0e8c9163d6d31989cd5e2737afdb2",
+    "concepts/unsupervised-learning/derivation.md": "eab3557dad4ca88f4aa8a3e61d3b046176fc990a8f6574ef2619bd547e5868c0",
+    "concepts/unsupervised-learning/evidence.md": "f20831f5f7a427faccc382f91e07e33805ebafd2f2426c6bae98b71b341b7975",
+    "concepts/unsupervised-learning/examples.py": "6bd4d5f5d18e09d7b9733a6ecf2b1f9dcf725a392910fccc4e0cfad83d9d2af6",
+    "concepts/unsupervised-learning/learn.id.md": "75ac3af4dbfd46337afb5200f6d9a47e65b41784722fb392cd9c22920713e51e",
+    "concepts/unsupervised-learning/references.bib": "6e6f2307b41ecfd9dff0b2152ba36afc09ac2126139b2e13c3c12b5991a939a2",
+    "concepts/unsupervised-learning/test_cases.json": "b631ee6f62f0c21ad68d2e70496e96c64bba66dfc840f867363ae0dad95f2b94",
+    "concepts/unsupervised-learning/theory.md": "dc3d1e6505f18529412959be1258959de3007ca3bc32a6c44f5798ef0deb8908"
+  },
+  "expected_test_cases": 73,
+  "local_environment": {
+    "python": "3.12.16"
+  },
+  "verified_scope": "ZIP integrity, UTF-8, strict JSON, official Core validator, manifest case execution, bibliography key parity, canonical ID and prerequisite matches. Not validation of external publications or scientific truth. Original Gemini handoff files preserved. CI separately records actual rerun outcomes."
+}

@@ -1,0 +1,252 @@
+{
+  "concept_id": "artificial-intelligence.fundamentals.unsupervised-learning",
+  "version": "0.1.0",
+  "execution_status": "EXECUTED_IN_PRE_EXPORT_SANDBOX_PASS_12_OF_12",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "rationale": "Exact geometric formulas for Euclidean distance, K-means centroids/WCSS, and closed-form 2x2 symmetric eigendecomposition match analytical values within 1e-12."
+  },
+  "cases": [
+    {
+      "id": "UL_N01",
+      "category": "normal",
+      "function": "euclidean_distance",
+      "input": {
+        "a": [1.0, 2.0],
+        "b": [4.0, 6.0]
+      },
+      "expected": 5.0,
+      "analytical_reference": "3-4-5 right triangle: sqrt((4-1)^2 + (6-2)^2) = sqrt(25) = 5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_N02",
+      "category": "normal",
+      "function": "standardize_features",
+      "input": {
+        "X": [[1.0, 10.0], [3.0, 30.0]]
+      },
+      "expected": {
+        "scaled": [[-1.0, -1.0], [1.0, 1.0]],
+        "means": [2.0, 20.0],
+        "stds": [1.0, 10.0]
+      },
+      "analytical_reference": "Column 0 has mean 2, population std 1; column 1 has mean 20, std 10; both standardize to [-1, +1].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_N03",
+      "category": "normal",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[0.0, 0.0], [0.0, 2.0], [6.0, 0.0], [6.0, 2.0]],
+        "initial_centroids": [[0.0, 0.0], [6.0, 0.0]],
+        "max_iter": 20
+      },
+      "expected": {
+        "assignments": [0, 0, 1, 1],
+        "centroids": [[0.0, 1.0], [6.0, 1.0]],
+        "wcss": 4.0,
+        "iterations": 2,
+        "converged": true,
+        "wcss_history": [4.0, 4.0],
+        "empty_clusters_encountered": false
+      },
+      "analytical_reference": "Optimal vertical pairing yields centroids (0,1) and (6,1) with WCSS = 4*(1^2) = 4.0, converging at iteration 2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_N04",
+      "category": "normal",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[0.0, 0.0], [0.0, 2.0], [6.0, 0.0], [6.0, 2.0]],
+        "initial_centroids": [[3.0, 0.0], [3.0, 2.0]],
+        "max_iter": 20
+      },
+      "expected": {
+        "assignments": [0, 1, 0, 1],
+        "centroids": [[3.0, 0.0], [3.0, 2.0]],
+        "wcss": 36.0,
+        "iterations": 1,
+        "converged": true,
+        "wcss_history": [36.0],
+        "empty_clusters_encountered": false
+      },
+      "analytical_reference": "Poor horizontal seeding traps Lloyd's algorithm at a stationary local minimum with WCSS = 4*(3^2) = 36.0 (9x worse than 4.0).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_N05",
+      "category": "normal",
+      "function": "pca_2d",
+      "input": {
+        "X": [[-2.0, -1.0], [-1.0, -2.0], [1.0, 2.0], [2.0, 1.0]],
+        "ddof": 1
+      },
+      "expected": {
+        "mean": [0.0, 0.0],
+        "covariance": [[3.3333333333333335, 2.6666666666666665], [2.6666666666666665, 3.3333333333333335]],
+        "eigenvalues": [6.0, 0.6666666666666666],
+        "components": [[0.7071067811865475, 0.7071067811865475], [0.7071067811865475, -0.7071067811865475]],
+        "explained_variance_ratio": [0.9, 0.1],
+        "scores": [
+          [-2.1213203435596424, -0.7071067811865475],
+          [-2.1213203435596424, 0.7071067811865475],
+          [2.1213203435596424, -0.7071067811865475],
+          [2.1213203435596424, 0.7071067811865475]
+        ],
+        "reconstructed_1d": [[-1.5, -1.5], [-1.5, -1.5], [1.5, 1.5], [1.5, 1.5]],
+        "reconstruction_mse_1d": 0.5,
+        "isotropic_tie": false,
+        "degenerate_zero_variance": false
+      },
+      "analytical_reference": "Exact S=[[10/3,8/3],[8/3,10/3]] gives eigenvalues [6, 2/3], eigenvectors (1/sqrt(2))*(1, +/-1), EVR=[0.9, 0.1], and rank-1 MSE = (3/4)*(2/3) = 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_B01",
+      "category": "boundary",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[0.0, 0.0], [1.0, 0.0], [2.0, 0.0]],
+        "initial_centroids": [[0.0, 0.0], [2.0, 0.0]],
+        "max_iter": 10
+      },
+      "expected": {
+        "assignments": [0, 0, 1],
+        "centroids": [[0.5, 0.0], [2.0, 0.0]],
+        "wcss": 0.5,
+        "iterations": 2,
+        "converged": true,
+        "wcss_history": [0.5, 0.5],
+        "empty_clusters_encountered": false
+      },
+      "analytical_reference": "Equidistant midpoint (1,0) ties and deterministically joins index 0, shifting centroid 0 to (0.5,0) with WCSS = 0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_D01",
+      "category": "degenerate",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[0.0, 0.0], [1.0, 0.0]],
+        "initial_centroids": [[0.5, 0.0], [100.0, 0.0]],
+        "max_iter": 10,
+        "empty_cluster_policy": "keep"
+      },
+      "expected": {
+        "assignments": [0, 0],
+        "centroids": [[0.5, 0.0], [100.0, 0.0]],
+        "wcss": 0.5,
+        "iterations": 1,
+        "converged": true,
+        "wcss_history": [0.5],
+        "empty_clusters_encountered": true
+      },
+      "analytical_reference": "Remote centroid receives zero points; policy='keep' preserves it, sets empty_clusters_encountered=true, and WCSS=0.5.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_D02",
+      "category": "degenerate",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[2.0, 2.0], [2.0, 2.0], [2.0, 2.0]],
+        "initial_centroids": [[2.0, 2.0]],
+        "max_iter": 10
+      },
+      "expected": {
+        "assignments": [0, 0, 0],
+        "centroids": [[2.0, 2.0]],
+        "wcss": 0.0,
+        "iterations": 1,
+        "converged": true,
+        "wcss_history": [0.0],
+        "empty_clusters_encountered": false
+      },
+      "analytical_reference": "Duplicate identical points yield zero dispersion (WCSS = 0.0).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_D03",
+      "category": "degenerate",
+      "function": "pca_2d",
+      "input": {
+        "X": [[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0], [0.0, -1.0]],
+        "ddof": 0
+      },
+      "expected": {
+        "mean": [0.0, 0.0],
+        "covariance": [[0.5, 0.0], [0.0, 0.5]],
+        "eigenvalues": [0.5, 0.5],
+        "components": [[1.0, 0.0], [0.0, 1.0]],
+        "explained_variance_ratio": [0.5, 0.5],
+        "scores": [[1.0, 0.0], [-1.0, 0.0], [0.0, 1.0], [0.0, -1.0]],
+        "reconstructed_1d": [[1.0, 0.0], [-1.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "reconstruction_mse_1d": 0.5,
+        "isotropic_tie": true,
+        "degenerate_zero_variance": false
+      },
+      "analytical_reference": "Isotropic cross has S = 0.5*I_2 (lambda_1=lambda_2=0.5); canonical basis returned with isotropic_tie=true.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_D04",
+      "category": "degenerate",
+      "function": "pca_2d",
+      "input": {
+        "X": [[3.0, 4.0], [3.0, 4.0], [3.0, 4.0]],
+        "ddof": 1
+      },
+      "expected": {
+        "mean": [3.0, 4.0],
+        "covariance": [[0.0, 0.0], [0.0, 0.0]],
+        "eigenvalues": [0.0, 0.0],
+        "components": [[1.0, 0.0], [0.0, 1.0]],
+        "explained_variance_ratio": null,
+        "scores": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "reconstructed_1d": [[3.0, 4.0], [3.0, 4.0], [3.0, 4.0]],
+        "reconstruction_mse_1d": 0.0,
+        "isotropic_tie": true,
+        "degenerate_zero_variance": true
+      },
+      "analytical_reference": "Identical observations yield zero covariance and undefined EVR (null).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "UL_I01",
+      "category": "invalid",
+      "function": "standardize_features",
+      "input": {
+        "X": [[5.0, 1.0], [5.0, 2.0]]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Zero-variance column 0 cannot be standardized without dividing by zero."
+    },
+    {
+      "id": "UL_I02",
+      "category": "invalid",
+      "function": "kmeans_lloyd",
+      "input": {
+        "X": [[0.0, 0.0], [1.0, 0.0]],
+        "initial_centroids": [[0.5, 0.0], [100.0, 0.0]],
+        "max_iter": 10,
+        "empty_cluster_policy": "error"
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Empty cluster raises ValueError under empty_cluster_policy='error'."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.machine-learning",
+  "title": "Machine Learning",
+  "domain": "artificial-intelligence",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "statistics.modeling.correlation-regression",
+    "computer-science.algorithms.algorithm-design"
+  ],
+  "learning_objectives": [
+    "Distinguish artificial intelligence, machine learning, and deep learning in terms of scope, representation, and learning mechanisms.",
+    "Define features, observations, labels, targets, model parameters, and hyperparameters, and separate training from inference.",
+    "Contrast supervised, unsupervised, and reinforcement learning paradigms conceptually.",
+    "Formulate hypothesis spaces, empirical risk minimization, inductive bias, and generalization mathematically.",
+    "Analyze underfitting, overfitting, and the squared-error bias-variance decomposition together with its explicit assumptions.",
+    "Evaluate data quality, sampling bias, reproducibility requirements, and foundational responsible AI considerations."
+  ],
+  "assumptions": [
+    "Training and test observations are modeled as independent and identically distributed (i.i.d.) draws from an unknown stationary joint distribution P(x, y) when analyzing classical generalization and empirical risk.",
+    "The bias-variance-noise decomposition assumes squared error loss and an additive noise model y = f(x) + epsilon with E[epsilon] = 0, Var(epsilon) = sigma^2, and epsilon independent of the training sample.",
+    "Computational examples use small, synthetic, finite-valued benign datasets without real personal data."
+  ],
+  "equations": [
+    {
+      "latex": "\\hat{R}_n(h) = \\frac{1}{n} \\sum_{i=1}^{n} \\ell\\big(h(\\mathbf{x}_i), y_i\\big)",
+      "symbols": [
+        {
+          "symbol": "\\hat{R}_n(h)",
+          "meaning": "Empirical risk of hypothesis h on n training examples",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "n",
+          "meaning": "Number of training observations",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\ell(\\cdot,\\cdot)",
+          "meaning": "Non-negative pointwise loss function",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "h(\\mathbf{x}_i)",
+          "meaning": "Predicted output for input feature vector x_i",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "y_i",
+          "meaning": "Observed target or label for observation i",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathbb{E}_{D,\\varepsilon}\\big[(y - \\hat{f}_D(\\mathbf{x}_0))^2\\big] = \\big(\\mathbb{E}_D[\\hat{f}_D(\\mathbf{x}_0)] - f(\\mathbf{x}_0)\\big)^2 + \\operatorname{Var}_D\\big(\\hat{f}_D(\\mathbf{x}_0)\\big) + \\sigma^2",
+      "symbols": [
+        {
+          "symbol": "\\hat{f}_D(\\mathbf{x}_0)",
+          "meaning": "Estimator prediction at query point x_0 trained on random dataset D",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "f(\\mathbf{x}_0)",
+          "meaning": "True deterministic regression function at x_0",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\sigma^2",
+          "meaning": "Irreducible observation noise variance",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "russell2020aima",
+    "samuel1959checkers",
+    "mitchell1997ml",
+    "bishop2006prml",
+    "hastie2009esl",
+    "goodfellow2016dl",
+    "murphy2022pml",
+    "shalevshwartz2014uml",
+    "sutton2018rl",
+    "vapnik1999slt",
+    "wolpert1996nfl",
+    "geman1992biasvariance",
+    "gebru2021datasheets",
+    "mitchell2019modelcards",
+    "pineau2021reproducibility",
+    "ma2026cs229",
+    "mitocw2020ml"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: automated schema and computational checks only; independent human scientific review and formal rights clearance remain deferred.",
+      "Classical i.i.d. empirical risk bounds degrade under distribution shift, non-stationarity, and sampling bias.",
+      "Simple 1D decision-stump educational examples illustrate ERM and inductive bias rather than production-scale learning systems."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

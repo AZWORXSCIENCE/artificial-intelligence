@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.unsupervised-learning",
+  "title": "Unsupervised Learning",
+  "domain": "artificial-intelligence",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "artificial-intelligence.fundamentals.machine-learning",
+    "math.geometry.vectors-2d",
+    "statistics.descriptive.summary"
+  ],
+  "learning_objectives": [
+    "Formulate unlabeled observation representations, Euclidean distance, dissimilarity metrics, and z-score feature scaling.",
+    "Derive and execute Lloyd's K-means clustering objective (within-cluster sum of squares) and analyze initialization sensitivity and convergence to local minima.",
+    "Derive introductory two-dimensional Principal Component Analysis (PCA) from sample covariance eigendecomposition and minimum reconstruction error.",
+    "Diagnose degenerate cases including distance ties, empty clusters, duplicate observations, isotropic covariance ties, and zero-variance features.",
+    "Explain why unsupervised clusters and principal axes are context-dependent geometric summaries rather than guaranteed real-world categories."
+  ],
+  "assumptions": [
+    "Euclidean K-means implicitly favors compact, convex, roughly spherical clusters of comparable scale in feature space.",
+    "Z-score feature standardization requires strictly positive column variance; constant features are excluded from division by zero.",
+    "PCA assumes mean-centered real-valued coordinates and captures linear orthogonal directions of maximum sample variance."
+  ],
+  "equations": [
+    {
+      "latex": "d_2(\\mathbf{x}, \\mathbf{z}) = \\sqrt{\\sum_{j=1}^{d} (x_j - z_j)^2}",
+      "symbols": [
+        {
+          "symbol": "d_2(\\mathbf{x}, \\mathbf{z})",
+          "meaning": "Euclidean distance between feature vectors x and z",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "d",
+          "meaning": "Feature space dimensionality",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "x_j, z_j",
+          "meaning": "j-th coordinate of vectors x and z",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "J(\\{C_k\\}, \\{\\boldsymbol{\\mu}_k\\}) = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|_2^2",
+      "symbols": [
+        {
+          "symbol": "J",
+          "meaning": "Within-cluster sum of squares (WCSS)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "K",
+          "meaning": "Number of clusters",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "C_k",
+          "meaning": "Set of observations assigned to cluster k",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\boldsymbol{\\mu}_k",
+          "meaning": "Centroid vector of cluster k",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathbf{S}\\mathbf{u}_k = \\lambda_k \\mathbf{u}_k, \\quad \\text{EVR}_k = \\frac{\\lambda_k}{\\sum_{j=1}^{d} \\lambda_j}",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{S}",
+          "meaning": "Sample covariance matrix of mean-centered observations",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathbf{u}_k",
+          "meaning": "k-th unit-norm principal component eigenvector",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\lambda_k",
+          "meaning": "k-th eigenvalue representing projected variance along u_k",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\text{EVR}_k",
+          "meaning": "Explained variance ratio of component k",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bishop2006prml",
+    "hastie2009esl",
+    "ma2026cs229",
+    "lloyd1982pcm",
+    "macqueen1967kmeans",
+    "arthur2007kmeanspp",
+    "pearson1901pca",
+    "hotelling1933pca",
+    "jolliffe2016pca",
+    "vonluxburg2012clustering"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: independent human scientific review and formal rights clearance remain deferred.",
+      "Lloyd's K-means is guaranteed to terminate at a local fixed point of WCSS but offers no global optimality guarantee.",
+      "PCA is sensitive to feature scaling and outliers, and its eigenvectors are defined only up to sign flip (and arbitrary rotation when eigenvalues are equal)."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

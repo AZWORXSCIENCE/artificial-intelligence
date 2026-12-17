@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.2.0",
+  "id": "artificial-intelligence.fundamentals.loss-functions",
+  "title": "Loss Functions",
+  "domain": "artificial-intelligence",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "artificial-intelligence.fundamentals.supervised-learning",
+    "math.calculus.derivative-intro"
+  ],
+  "learning_objectives": [
+    "Distinguish pointwise loss functions, regularized empirical cost objectives, and expected population risk.",
+    "Derive and compare MSE, MAE (including subgradients at zero residuals), binary cross-entropy, and categorical cross-entropy.",
+    "Analyze logarithm domain restrictions and apply overflow-safe log-sum-exp numerical formulations for cross-entropy.",
+    "Derive gradient descent convergence stability conditions on convex quadratic objectives and contrast convex versus non-convex optimization landscapes.",
+    "Formulate L1 and L2 regularization penalties and explain why minimizing empirical training loss does not guarantee generalization."
+  ],
+  "assumptions": [
+    "Pointwise residuals are defined as r_i = y_hat_i - y_i under natural-logarithm (base e) convention for all cross-entropy expressions.",
+    "Standard binary cross-entropy requires predicted probabilities strictly inside (0, 1) unless formulated directly on unconstrained logits via log-sum-exp.",
+    "Exact stability threshold 0 < eta < 2/a applies to constant-step gradient descent on a 1D strongly convex quadratic with curvature a > 0."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathcal{L}_{\\text{MSE}} = \\frac{1}{n}\\sum_{i=1}^{n}(\\hat{y}_i - y_i)^2, \\quad \\mathcal{L}_{\\text{MAE}} = \\frac{1}{n}\\sum_{i=1}^{n}|\\hat{y}_i - y_i|",
+      "symbols": [
+        {
+          "symbol": "\\mathcal{L}_{\\text{MSE}}",
+          "meaning": "Mean squared error loss",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\mathcal{L}_{\\text{MAE}}",
+          "meaning": "Mean absolute error loss",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\hat{y}_i",
+          "meaning": "Predicted value for observation i",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "y_i",
+          "meaning": "Observed target value for observation i",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathcal{L}_{\\text{BCE}} = -\\frac{1}{n}\\sum_{i=1}^{n}\\big[y_i \\ln(\\hat{p}_i) + (1 - y_i)\\ln(1 - \\hat{p}_i)\\big]",
+      "symbols": [
+        {
+          "symbol": "\\mathcal{L}_{\\text{BCE}}",
+          "meaning": "Mean binary cross-entropy loss in nats",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "y_i",
+          "meaning": "Binary ground-truth label in {0, 1}",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\hat{p}_i",
+          "meaning": "Predicted positive-class probability in (0, 1)",
+          "unit": "dimensionless"
+        }
+      ]
+    },
+    {
+      "latex": "\\theta^{(t+1)} = \\theta^{(t)} - \\eta \\nabla J(\\theta^{(t)}), \\quad J(\\theta) = \\hat{R}_n(\\theta) + \\lambda_1 \\|\\mathbf{w}\\|_1 + \\lambda_2 \\|\\mathbf{w}\\|_2^2",
+      "symbols": [
+        {
+          "symbol": "\\theta^{(t)}",
+          "meaning": "Parameter vector at gradient descent iteration t",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\eta",
+          "meaning": "Strictly positive learning rate (step size)",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\nabla J(\\theta^{(t)})",
+          "meaning": "Gradient (or chosen subgradient) of regularized objective J",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "\\lambda_1, \\lambda_2",
+          "meaning": "Non-negative L1 and L2 regularization penalty strengths",
+          "unit": "dimensionless"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bishop2006prml",
+    "hastie2009esl",
+    "goodfellow2016dl",
+    "murphy2022pml",
+    "ma2026cs229",
+    "vapnik1999slt",
+    "boyd2004convex",
+    "hoerl1970ridge",
+    "tibshirani1996lasso",
+    "shannon1948communication",
+    "kullback1951information",
+    "chai2014rmse"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Validation level L0: independent human scientific review and formal rights clearance remain deferred.",
+      "Minimizing empirical loss alone can memorize noise and worsen out-of-sample risk when model capacity exceeds effective data support.",
+      "For non-convex objectives, first-order gradient descent can converge to suboptimal local minima or stall near saddle points."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "concept_id": "artificial-intelligence.fundamentals.supervised-learning",
+  "version": "0.1.0",
+  "execution_status": "EXECUTED_IN_PRE_EXPORT_SANDBOX_PASS_12_OF_12",
+  "tolerance_policy": {
+    "default_abs_tol": 1e-12,
+    "default_rel_tol": 1e-12,
+    "rationale": "Closed-form normal equations, logistic boundary, and single-step exact gradient update match analytical values within IEEE-754 double precision."
+  },
+  "cases": [
+    {
+      "id": "SL_N01",
+      "category": "normal",
+      "function": "fit_ols_simple",
+      "input": {
+        "x": [1.0, 2.0, 3.0, 4.0],
+        "y": [3.0, 5.0, 6.0, 10.0]
+      },
+      "expected": {
+        "intercept": 0.5,
+        "slope": 2.2,
+        "mse": 0.45,
+        "r_squared": 0.9307692307692308
+      },
+      "analytical_reference": "x_bar=2.5, y_bar=6, Sxx=5, Sxy=11 => slope=11/5=2.2, intercept=0.5, SSE=1.8, MSE=0.45, SST=26, R^2=121/130.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_N02",
+      "category": "normal",
+      "function": "fit_ols_multivariate",
+      "input": {
+        "X": [[1.0, 0.0], [0.0, 1.0], [2.0, 1.0], [1.0, 2.0]],
+        "y": [4.0, -2.0, 2.0, -2.0],
+        "add_intercept": true
+      },
+      "expected": [1.5, 2.0, -3.0],
+      "analytical_reference": "Normal equations (X^T X) beta = X^T y yield exact rational solution beta = [3/2, 2, -3].",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_N03",
+      "category": "normal",
+      "function": "logistic_decision_boundary_1d",
+      "input": {
+        "intercept": -3.0,
+        "slope": 2.0,
+        "threshold": 0.8
+      },
+      "expected": 2.1931471805599454,
+      "analytical_reference": "x* = (ln(0.8/0.2) - (-3))/2 = (ln(4) + 3)/2.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_N04",
+      "category": "normal",
+      "function": "fit_logistic_regression_gd",
+      "input": {
+        "X": [[-1.0], [1.0]],
+        "y": [0, 1],
+        "learning_rate": 1.0,
+        "iterations": 1
+      },
+      "expected": {
+        "weights": [0.5],
+        "bias": 0.0,
+        "final_loss": 0.4740769841801067,
+        "probabilities": [0.3775406687981454, 0.6224593312018546]
+      },
+      "analytical_reference": "From w=0, b=0: p=[0.5,0.5], grad_b=0, grad_w=-0.5; one GD step with lr=1 gives w=0.5, b=0, probs=[sigma(-0.5), sigma(0.5)], loss=ln(1+e^-0.5).",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_N05",
+      "category": "normal",
+      "function": "knn_classify",
+      "input": {
+        "X_train": [[0.0, 0.0], [0.0, 1.0], [5.0, 5.0], [5.0, 6.0]],
+        "y_train": [0, 0, 1, 1],
+        "x_query": [4.8, 5.2],
+        "k": 3
+      },
+      "expected": 1,
+      "analytical_reference": "Two closest training points (squared distances 0.08 and 0.68) belong to class 1, winning 2-to-1 among k=3 neighbors.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SL_B01",
+      "category": "boundary",
+      "function": "sigmoid",
+      "input": {
+        "z": 0.0
+      },
+      "expected": 0.5,
+      "analytical_reference": "sigma(0) = 1 / (1 + e^0) = 0.5 exactly.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_B02",
+      "category": "boundary",
+      "function": "sigmoid",
+      "input": {
+        "z": -1000.0
+      },
+      "expected": 0.0,
+      "analytical_reference": "Stable branch exp(z)/(1+exp(z)) underflows cleanly to 0.0 without OverflowError.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_D01",
+      "category": "degenerate",
+      "function": "knn_classify",
+      "input": {
+        "X_train": [[0.0], [2.0]],
+        "y_train": [1, 0],
+        "x_query": [1.0],
+        "k": 2
+      },
+      "expected": 0,
+      "analytical_reference": "Equidistant 1-vs-1 vote tie breaks deterministically in favor of smaller integer label 0.",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0
+    },
+    {
+      "id": "SL_D02",
+      "category": "degenerate",
+      "function": "fit_ols_simple",
+      "input": {
+        "x": [1.0, 2.0, 3.0],
+        "y": [4.0, 4.0, 4.0]
+      },
+      "expected": {
+        "intercept": 4.0,
+        "slope": 0.0,
+        "mse": 0.0,
+        "r_squared": null
+      },
+      "analytical_reference": "Constant target y=4 yields slope=0, intercept=4, MSE=0, and undefined R^2 (null) because SST=0.",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12
+    },
+    {
+      "id": "SL_I01",
+      "category": "invalid",
+      "function": "fit_ols_simple",
+      "input": {
+        "x": [2.0, 2.0, 2.0],
+        "y": [1.0, 2.0, 3.0]
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Constant feature x has Sxx=0, making OLS slope undefined."
+    },
+    {
+      "id": "SL_I02",
+      "category": "invalid",
+      "function": "fit_ols_multivariate",
+      "input": {
+        "X": [[1.0, 2.0], [2.0, 4.0], [3.0, 6.0]],
+        "y": [1.0, 2.0, 3.0],
+        "add_intercept": true
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Perfect collinearity (x2 = 2*x1) renders X^T X singular with no unique inverse."
+    },
+    {
+      "id": "SL_I03",
+      "category": "invalid",
+      "function": "knn_classify",
+      "input": {
+        "X_train": [[0.0], [1.0]],
+        "y_train": [0, 1],
+        "x_query": [0.5],
+        "k": 3
+      },
+      "expected_exception": "ValueError",
+      "analytical_reference": "Neighbor count k cannot exceed training size n."
+    }
+  ]
+}
